@@ -6,14 +6,13 @@
 /*   By: eileprea <eileprea@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 09:44:14 by eileprea          #+#    #+#             */
-/*   Updated: 2026/12/07 20:30:47 by eileprea         ###   ########lyon.fr   */
+/*   Updated: 2026/12/09 00:44:05 by eileprea         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 #include <stdarg.h>
 #include <stdio.h>
-#include <unistd.h>
 
 int	ft_printf(const char *format, ...)
 {
@@ -41,14 +40,4 @@ int	ft_printf(const char *format, ...)
 	}
 	va_end(arg_list);
 	return (len);
-}
-
-int	main(void)
-{
-	int c;
-
-	c = 5;
-	ft_printf("%p\n", &c);
-	printf("%p\n", &c);
-	return (0);
 }

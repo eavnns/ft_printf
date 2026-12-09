@@ -11,15 +11,13 @@
 /* ************************************************************************** */
 
 #include "ft_printf.h"
-#include <stddef.h>
-#include <unistd.h>
 
-static size_t	check_valid_base(char *base);
+static int	check_valid_base(char *base);
 
-size_t	ft_putnbr_base(ssize_t nbr, char *base_to)
+int	ft_putnbr_base(int nbr, char *base_to)
 {
-	size_t	printed;
-	size_t	base_len;
+	int	printed;
+	int	base_len;
 
 	base_len = ft_strlen(base_to);
 	printed = 0;
@@ -31,17 +29,18 @@ size_t	ft_putnbr_base(ssize_t nbr, char *base_to)
 		ft_putchar('-');
 		printed++;
 	}
-	if (nbr >= (ssize_t)base_len)
+	if (nbr >= (int)base_len)
 	{
 		printed += ft_putnbr_base(nbr / base_len, base_to);
 	}
 	printed += ft_putchar(base_to[nbr % base_len]);
 	return (printed);
 }
-static size_t	check_valid_base(char *base)
+
+static int	check_valid_base(char *base)
 {
-	size_t	i;
-	size_t	j;
+	int	i;
+	int	j;
 
 	i = 0;
 	if (!base || base[0] == '\0' || base[1] == '\0')

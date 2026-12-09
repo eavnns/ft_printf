@@ -9,19 +9,16 @@
 /*   Updated: 2026/12/07 15:27:38 by eileprea         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "ft_printf.h"
-#include <stddef.h>
 
-size_t	ft_putstr(char *str)
+int	ft_putstr(char *str)
 {
-	size_t	i;
-	
-	i = 0;
-	while (str[i])
-	{
-		ft_putchar(str[i]);
-		i++;
-	}
-	return (i);
+	int	size;
+
+	if (!str)
+		return (ft_putstr("(null)"));
+	size = ft_strlen(str);
+	if (write(1, str, size) != size)
+		return (-1);
+	return (size);
 }

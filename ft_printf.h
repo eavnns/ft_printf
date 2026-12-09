@@ -6,21 +6,22 @@
 /*   By: eileprea <eileprea@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 22:16:20 by eileprea          #+#    #+#             */
-/*   Updated: 2026/12/07 20:52:38 by eileprea         ###   ########lyon.fr   */
+/*   Updated: 2026/12/09 01:33:25 by eileprea         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef FT_PRINTF
-# define FT_PRINTF
+#ifndef FT_PRINTF_H
+# define FT_PRINTF_H
 
 # include <stdarg.h>
 # include <stddef.h>
 # include <unistd.h>
 
-size_t	ft_putchar(int c);
-size_t	ft_putstr(char *str);
+int		ft_printf(const char *format, ...);
+int		ft_putchar(int c);
+int		ft_putstr(char *str);
 size_t	ft_strlen(const char *str);
-size_t	ft_putnbr_base(ssize_t nbr, char *base_to);
-size_t	ft_check_displaybase(char specifier, va_list *arg_list);
+int		ft_putnbr_base(int nbr, char *base_to);
+int		ft_check_displaybase(char specifier, va_list *arg_list);
 
 #endif

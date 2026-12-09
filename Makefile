@@ -1,5 +1,15 @@
-
-NAME = ft_printf.a
+# **************************************************************************** #
+#                                                                              #
+#                                                         :::      ::::::::    #
+#    Makefile                                           :+:      :+:    :+:    #
+#                                                     +:+ +:+         +:+      #
+#    By: eileprea <eileprea@student.42lyon.fr>      +#+  +:+       +#+         #
+#                                                 +#+#+#+#+#+   +#+            #
+#    Created: 2026/12/09 01:41:52 by eileprea          #+#    #+#              #
+#    Updated: 2026/12/09 01:41:52 by eileprea         ###   ########lyon.fr    #
+#                                                                              #
+# **************************************************************************** #
+NAME = libftprintf.a
 CC = cc
 SRCS = \
 		ft_putchar.c \
@@ -8,6 +18,7 @@ SRCS = \
 		ft_putstr.c \
 		ft_strlen.c \
 		ft_check_display.c \
+
 
 CFLAGS = -Wall -Wextra -Werror -MMD -MP
 OBJECTS = $(SRCS:.c=.o)

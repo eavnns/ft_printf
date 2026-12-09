@@ -10,16 +10,14 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stddef.h>
 #include <unistd.h>
 
-size_t	ft_putchar(int c)
+int	ft_putchar(int c)
 {
-	ssize_t written;
+	int	written;
 
 	written = write(1, &c, 1);
 	if (written != 1)
 		return (-1);
-	return (1);
+	return (written);
 }
-
