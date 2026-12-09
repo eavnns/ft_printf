@@ -21,7 +21,7 @@ int		ft_printf(const char *format, ...);
 int		ft_putchar(int c);
 int		ft_putstr(char *str);
 size_t	ft_strlen(const char *str);
-int		ft_putnbr_base(int nbr, char *base_to);
+unsigned long ft_putnbr_base(long nbr, char *base_to);
 int		ft_check_displaybase(char specifier, va_list *arg_list);
 
 #endif

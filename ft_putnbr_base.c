@@ -14,7 +14,7 @@
 
 static int	check_valid_base(char *base);
 
-int	ft_putnbr_base(int nbr, char *base_to)
+unsigned long	ft_putnbr_base(long nbr, char *base_to)
 {
 	int	printed;
 	int	base_len;

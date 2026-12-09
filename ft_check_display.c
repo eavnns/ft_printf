@@ -14,7 +14,7 @@
 #include <stdint.h>
 #include <stdarg.h>
 
-static unsigned int	ft_displayadress(va_list *arg_list);
+static int	ft_displayadress(va_list *arg_list);
 
 int	ft_check_displaybase(char specifier, va_list *arg_list)
 {
@@ -45,9 +45,9 @@ int	ft_check_displaybase(char specifier, va_list *arg_list)
 	return (len);
 }
 
-static unsigned int	ft_displayadress(va_list *arg_list)
+static int	ft_displayadress(va_list *arg_list)
 {
-	unsigned int	len;
+	int	len;
 	void	*address;
 
 	address = va_arg(*arg_list, void *);
@@ -55,6 +55,6 @@ static unsigned int	ft_displayadress(va_list *arg_list)
 		return (ft_putstr("(nil)"));
 	len = 0;
 	len += ft_putstr("0x");
-	len += ft_putnbr_base((ssize_t)address, "0123456789abcdef");
+	len += ft_putnbr_base((unsigned long)address, "0123456789abcdef");
 	return (len);
 }
