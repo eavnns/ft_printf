@@ -40,7 +40,7 @@ int	ft_check_displaybase(char specifier, va_list *arg_list)
 		len += ft_putnbr_base(va_arg(*arg_list, unsigned int),
 				"0123456789ABCDEF");
 	else
-		ft_unrecognized_specifier(specifier);
+		len += ft_unrecognized_specifier(specifier);
 	return (len);
 }
 
@@ -71,13 +71,13 @@ static int	ft_unrecognized_specifier(char specifier)
 
 	len = 0;
 	check = 0;
-	check = (ft_putchar('%') == -1);
+	check = ft_putchar('%');
 	if (check == -1)
 		return (-1);
-	len += ft_putchar('%');
-	check += ft_putchar(specifier);
+	len++;
+	check = ft_putchar(specifier);
 	if (check == -1)
 		return (-1);
-	len += ft_putchar(specifier);
+	len++;
 	return (len);
 }
