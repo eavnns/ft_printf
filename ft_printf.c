@@ -14,30 +14,46 @@
 #include <stdarg.h>
 #include <stdio.h>
 
+static int	iterate_format(const char *format, va_list *arg_list);
+
 int	ft_printf(const char *format, ...)
 {
 	int		len;
 	va_list	arg_list;
-	int		i;
 
+	if (format == NULL)
+		return (-1);
+	len = 0;
 	va_start(arg_list, format);
+	len += iterate_format(format, &arg_list);
+	va_end(arg_list);
+	return (len);
+}
+
+static int	iterate_format(const char *format, va_list *arg_list)
+{
+	int	len;
+	int	i;
+
 	i = 0;
 	len = 0;
 	while (format[i])
 	{
 		if (format[i] == '%')
 		{
-			len += ft_check_displaybase(format[i + 1], &arg_list);
+			len += ft_check_displaybase(format[i + 1], arg_list);
+			if (len < 0)
+				return (-1);
 			if (format[i + 1] != '\0')
 				i++;
 		}
 		else
 		{
-			ft_putchar(format[i]);
+			if (ft_putchar(format[i]) == -1)
+				return (-1);
 			len++;
 		}
 		i++;
 	}
-	va_end(arg_list);
 	return (len);
 }

@@ -1,25 +1,22 @@
-// /* ************************************************************************** */
-// /*                                                                            */
-// /*                                                        :::      ::::::::   */
-// /*   main.c                                             :+:      :+:    :+:   */
-// /*                                                    +:+ +:+         +:+     */
-// /*   By: eileprea <eileprea@student.42lyon.fr>      +#+  +:+       +#+        */
-// /*                                                +#+#+#+#+#+   +#+           */
-// /*   Created: 2026/12/09 01:26:43 by eileprea          #+#    #+#             */
-// /*   Updated: 2026/12/09 01:26:44 by eileprea         ###   ########lyon.fr   */
-// /*                                                                            */
-// /* ************************************************************************** */
-// 
-// #include "ft_printf.h"
-// #include <stdio.h>
-// #include <stdint.h>
-// 
-// int	main(void)
-// {
-// 	int	c;
-// 
-// 	c = 5;
-// 	ft_printf("%p\n", (void *)UINTPTR_MAX);
-// 	printf("%p", (void *)UINTPTR_MAX);
-// 	return (0);
-// }
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: eileprea <eileprea@student.42lyon.fr>      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/09 01:26:43 by eileprea          #+#    #+#             */
+/*   Updated: 2026/12/10 23:22:33 by eileprea         ###   ########lyon.fr   */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "ft_printf.h"
+#include <limits.h>
+#include <stdint.h>
+#include <stdio.h>
+
+int	main(void)
+{
+	ft_printf("%d\n",ft_printf("%d\n %i\n %u\n", INT_MIN, 42, UINT_MAX));
+	return (0);
+}
